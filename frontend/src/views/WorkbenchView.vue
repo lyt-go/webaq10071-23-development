@@ -21,6 +21,17 @@
       </div>
     </header>
 
+    <a
+      v-if="meta.key === 'timeline'"
+      href="/release-review"
+      data-testid="timeline-to-release-review"
+      class="tr-summary"
+      style="display: block; padding: 12px 16px; border-radius: 8px; margin: 0 0 12px; color: #163e32; text-decoration: none; font-size: 13px;"
+    >
+      生产图册剖面分包的「发布归属取证」已接入发布复核：加载序列的发布对照可核对原次查看采用的观测资格，
+      并按具体发布查询剖面加载测量、办理放量验收单与单独复测 →
+    </a>
+
     <div class="stat-row">
       <article v-for="item in stats" :key="item.label" class="stat-card">
         <span class="stat-label">{{ item.label }}</span>

@@ -3,7 +3,8 @@
     <aside class="app-side">
       <h1 class="app-title">加载时序图</h1>
       <nav class="nav-list">
-        <RouterLink v-for="item in navItems" :key="item.path" :to="item.path" class="nav-item">
+        <a class="nav-item nav-external" href="/desk.html" data-testid="nav-desk">查阅路线图册</a>
+        <RouterLink v-for="item in navItems" :key="item.path" :to="item.path" class="nav-item" :data-testid="item.testid">
           {{ item.label }}
         </RouterLink>
       </nav>
@@ -60,8 +61,9 @@ function resetAll() {
 }
 
 const navItems = [
-  { label: "运营概览", path: "/" },
-  { label: "加载序列", path: "/timeline" },
+  { label: "运营概览", path: "/", testid: "nav-overview" },
+  { label: "发布复核", path: "/release-review", testid: "nav-release-review" },
+  { label: "加载序列", path: "/timeline", testid: "nav-timeline" },
   { label: "DNS解析", path: "/dns" },
   { label: "TCP连接", path: "/tcp" },
   { label: "TLS握手", path: "/ssl" },

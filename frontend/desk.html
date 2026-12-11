@@ -1,3 +1,84 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>现场路线图册</title></head>
-<body><nav><a href="/">返回工作台</a></nav><main><h1>现场路线图册</h1><p>北岭步道 · 三段观察路线</p><button id="open">查看沿线剖面</button><section id="profile" aria-live="polite"></section></main><script type="module" src="./desk.js"></script></body></html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>现场路线图册 · 剖面发布取证</title>
+    <link rel="stylesheet" href="./catalog.css" />
+  </head>
+  <body class="catalog-page">
+    <nav class="catalog-topnav">
+      <a href="/">返回工作台</a>
+      <a href="/release-review" data-testid="link-release-review">发布复核</a>
+    </nav>
+
+    <main class="catalog-main">
+      <header class="catalog-header">
+        <h1>现场路线图册</h1>
+        <p class="catalog-subtitle">北岭步道 · 三段观察路线 · 剖面分包发布归属取证台</p>
+      </header>
+
+      <section class="sim-bar" data-testid="sim-bar" aria-label="发布切换模拟台">
+        <div class="sim-title">
+          <span class="sim-dot"></span>
+          发布模拟台：在剖面分包响应等待期间切换发布
+        </div>
+        <div class="sim-controls">
+          <span class="sim-field">
+            当前供应发布：
+            <strong id="release-state" data-testid="release-state" data-release="rel-old-v2-3-1">旧发布 v2.3.1</strong>
+          </span>
+          <button id="switch-release" class="btn-catalog primary" data-testid="switch-release" type="button">
+            模拟切换发布 → 候选发布 v2.4.0
+          </button>
+          <label class="sim-field sim-select-field">
+            <span>切换目标版本</span>
+            <select id="release-select" data-testid="release-select">
+              <option value="rel-old-v2-3-1">旧发布 v2.3.1（三段）</option>
+              <option value="rel-cand-v2-4-0">候选发布 v2.4.0（四段）</option>
+            </select>
+          </label>
+          <button
+            id="toggle-unverified"
+            class="btn-catalog ghost"
+            data-testid="toggle-unverified"
+            type="button"
+            aria-pressed="false"
+          >
+            下一次响应模拟「无归属标记」
+          </button>
+        </div>
+        <p class="sim-hint">
+          操作顺序：先点「查看沿线剖面」，分包请求会保持约 1.8 秒响应等待；等待期间点「模拟切换发布」，
+          服务端将按切换后的发布兑现本次在途响应。系统会同时记录原次查看的观测资格与实际响应的发布归属。
+          图册首页浏览阶段不会请求剖面分包。
+        </p>
+      </section>
+
+      <section class="profile-card" aria-label="沿线剖面">
+        <div class="profile-toolbar">
+          <button id="open" class="btn-catalog primary large" data-testid="open-profile" type="button" disabled>
+            查看沿线剖面
+          </button>
+          <span id="profile-status" class="profile-status" data-testid="profile-status" data-state="idle">
+            尚未请求剖面分包（首页浏览阶段请求数为 0）
+          </span>
+          <span id="profile-loading" class="loading-tag" data-testid="profile-loading" hidden>
+            剖面分包响应等待中…
+          </span>
+          <span id="profile-result" class="result-tag" data-testid="profile-result" hidden></span>
+        </div>
+        <section id="profile" class="profile-box" aria-live="polite"></section>
+        <div id="attribution-banner" class="attribution-banner" data-testid="attribution-banner" hidden></div>
+      </section>
+
+      <section id="forensics-panel" class="forensics-panel" data-testid="desk-forensics" aria-label="发布归属取证记录"></section>
+
+      <footer class="catalog-foot">
+        <span>取证数据与工作台「发布复核」页共享本机浏览器存储；重新打开本页仍可核对旧请求的实际加载来源与复测状态。</span>
+      </footer>
+    </main>
+
+    <script type="module" src="./desk.js"></script>
+  </body>
+</html>
